@@ -3,89 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر تيليجرام السريع</title>
+  <title>معاين متجر تيليجرام الحي</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --accent:#10b981; --text:#f8fafc; --muted:#94a3b8; }
-    body { margin:0; padding:16px; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
-    .box { max-width:460px; margin:auto; background:var(--card); border-radius:14px; padding:16px; }
-    h2 { margin:0 0 12px; font-size:18px; }
-    .item { display:flex; justify-content:space-between; align-items:center; background:#0f172a; padding:10px 12px; border-radius:10px; margin-bottom:10px; }
-    .item small { color:var(--muted); display:block; }
+    :root { --bg:#0f172a; --card:#1e293b; --txt:#f8fafc; --muted:#94a3b8; --acc:#22c55e; --line:#334155; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--txt); padding:14px; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+    h1 { font-size:18px; margin:0 0 6px; }
+    p { margin:0; color:var(--muted); font-size:13px; }
+    label { display:block; font-size:13px; margin:10px 0 4px; color:#cbd5e1; }
+    input, select, textarea { width:100%; box-sizing:border-box; padding:10px; border-radius:10px; border:1px solid var(--line); background:#0f172a; color:var(--txt); font-size:14px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .preview-header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:10px; }
+    .badge { font-size:11px; background:#14532d; color:#86efac; padding:3px 8px; border-radius:999px; }
+    .prod { display:flex; justify-content:space-between; align-items:center; background:#0f172a; border:1px solid var(--line); border-radius:10px; padding:10px; }
     .qty { display:flex; align-items:center; gap:8px; }
-    .qty button { width:30px; height:30px; border:none; border-radius:8px; background:#334155; color:#fff; font-size:16px; cursor:pointer; }
-    input, select { width:100%; box-sizing:border-box; margin-top:8px; padding:10px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#fff; }
-    .total { margin-top:14px; font-weight:700; display:flex; justify-content:space-between; }
-    .submit { width:100%; margin-top:14px; padding:12px; border:none; border-radius:10px; background:var(--accent); color:#052e16; font-weight:800; font-size:15px; cursor:pointer; }
+    .qty button { width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:#1e293b; color:#fff; font-size:16px; cursor:pointer; }
+    .total { display:flex; justify-content:space-between; font-weight:700; font-size:15px; margin-top:10px; }
+    .btn { width:100%; padding:12px; border:0; border-radius:12px; background:var(--acc); color:#052e16; font-weight:700; font-size:15px; cursor:pointer; }
+    .note { font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
   </style>
 </head>
 <body>
   <div class="box">
-    <h2>قائمة المنتجات (DZD)</h2>
-    <div id="catalog"></div>
+    <h1>جرّب متجرك داخل تيليجرام الآن</h1>
+    <p>اكتب اسم متجرك وأضف منتجاً واحداً لترى المعاينة الحية قبل طلب التركيب.</p>
 
-    <select id="pay_method">
-      <option value="BaridiMob / CCP / الذهبية">بريدي موب / CCP / البطاقة الذهبية</option>
-      <option value="RedotPay">RedotPay</option>
-      <option value="Grey">Grey</option>
-    </select>
-    <input id="customer_note" type="text" placeholder="الولاية / رقم الهاتف أو ملاحظة التسليم" />
+    <label>اسم المتجر أو الصفحة</label>
+    <input id="shopName" value="متجر النخبة" placeholder="مثال: متجر الأناقة" />
 
-    <div class="total">
-      <span>المجموع:</span>
-      <span id="total_price">0 دج</span>
+    <div class="row">
+      <div>
+        <label>اسم المنتج التجريبي</label>
+        <input id="prodName" value="حقيبة جلدية" placeholder="مثال: سماعة لاسلكية" />
+      </div>
+      <div>
+        <label>السعر</label>
+        <input id="prodPrice" type="number" value="4500" min="0" />
+      </div>
     </div>
-    <button class="submit" id="send_order">إرسال الطلب وتأكيد الدفع</button>
+
+    <div class="row">
+      <div>
+        <label>العملة</label>
+        <select id="currency">
+          <option value="دج" selected>دج (DZD)</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+      </div>
+      <div>
+        <label>وسيلة الدفع المطلوبة</label>
+        <select id="payMethod">
+          <option value="بريدي موب / RIP">بريدي موب / RIP</option>
+          <option value="RedotPay">RedotPay</option>
+          <option value="Grey">Grey</option>
+        </select>
+      </div>
+    </div>
+
+    <label>ملاحظة إضافية (اختياري)</label>
+    <textarea id="note" rows="2" placeholder="توصيل ولايات، مقاسات، أو ربط قناة..."></textarea>
   </div>
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+  <div class="box">
+    <div class="preview-header">
+      <strong id="prevTitle">متجر النخبة</strong>
+      <span class="badge">معاينة حية</span>
+    </div>
+    <div class="prod">
+      <div>
+        <div id="prevProd" style="font-weight:600;">حقيبة جلدية</div>
+        <div id="prevPrice" style="font-size:13px; color:#94a3b8;">4500 دج</div>
+      </div>
+      <div class="qty">
+        <button type="button" id="minus">-</button>
+        <span id="qtyVal">1</span>
+        <button type="button" id="plus">+</button>
+      </div>
+    </div>
+    <div class="total">
+      <span>المجموع التقديري للطلب</span>
+      <span id="totalVal">4500 دج</span>
+    </div>
+  </div>
 
-    const products = [
-      { id: "p1", name: "باقة بوت إدارة طلبات", price: 4500, desc: "تسليم خلال 24 ساعة" },
-      { id: "p2", name: "بوت + Web Mini App متجر", price: 9500, desc: "سلة + إشعار فوري" },
-      { id: "p3", name: "صيانة وتعديل بوت قائم", price: 2500, desc: "تشخيص وإصلاح عطل" }
-    ];
-    const cart = { p1: 1, p2: 0, p3: 0 };
+  <button class="btn" id="sendBtn" type="button">اعتماد المعاينة وطلب التركيب</button>
+  <div class="note">سيتم إرسال إعدادات المعاينة مباشرة إلى المطور مع بيانات الدفع.</div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    let qty = 1;
+    const el = (id) => document.getElementById(id);
 
     function render() {
-      const root = document.getElementById("catalog");
-      root.innerHTML = "";
-      let total = 0;
-      products.forEach(p => {
-        const q = cart[p.id] || 0;
-        total += q * p.price;
-        const row = document.createElement("div");
-        row.className = "item";
-        row.innerHTML = `
-          <div><strong>${p.name}</strong><small>${p.price} دج — ${p.desc}</small></div>
-          <div class="qty">
-            <button onclick="chg('${p.id}',-1)">-</button>
-            <span>${q}</span>
-            <button onclick="chg('${p.id}',1)">+</button>
-          </div>`;
-        root.appendChild(row);
-      });
-      document.getElementById("total_price").textContent = `${total.toLocaleString("ar-DZ")} دج`;
+      const shop = (el("shopName").value || "متجري").trim();
+      const prod = (el("prodName").value || "منتج تجريبي").trim();
+      const price = Math.max(0, Number(el("prodPrice").value || 0));
+      const cur = el("currency").value;
+
+      el("prevTitle").textContent = shop;
+      el("prevProd").textContent = prod;
+      el("prevPrice").textContent = `${price} ${cur}`;
+      el("qtyVal").textContent = qty;
+      el("totalVal").textContent = `${price * qty} ${cur}`;
     }
 
-    window.chg = (id, delta) => {
-      cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      render();
-    };
-
-    document.getElementById("send_order").addEventListener("click", () => {
-      const items = products.filter(p => cart[p.id] > 0).map(p => ({ name: p.name, qty: cart[p.id], price: p.price }));
-      if (!items.length) { tg.showAlert("اختر منتجاً واحداً على الأقل."); return; }
-      const total = items.reduce((s, x) => s + x.qty * x.price, 0);
-      tg.sendData(JSON.stringify({
-        items,
-        total,
-        pay_method: document.getElementById("pay_method").value,
-        note: document.getElementById("customer_note").value.trim()
-      }));
+    ["shopName", "prodName", "prodPrice", "currency"].forEach((id) => {
+      el(id).addEventListener("input", render);
+      el(id).addEventListener("change", render);
     });
+    el("minus").onclick = () => { qty = Math.max(1, qty - 1); render(); };
+    el("plus").onclick = () => { qty += 1; render(); };
+
+    el("sendBtn").onclick = () => {
+      const shop = (el("shopName").value || "متجري").trim();
+      const prod = (el("prodName").value || "منتج تجريبي").trim();
+      const price = Math.max(0, Number(el("prodPrice").value || 0));
+      const cur = el("currency").value;
+      const payMethod = el("payMethod").value;
+      const note = el("note").value.trim();
+
+      const payload = {
+        mode: "live_preview",
+        shop_name: shop,
+        currency: cur,
+        pay_method: payMethod,
+        note,
+        total: price * qty,
+        items: [{ name: `${prod} (${shop})`, qty, price }]
+      };
+
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(payload));
+      } else {
+        alert("افتح هذه الصفحة من داخل تيليجرام لإرسال المعاينة.");
+      }
+    };
 
     render();
   </script>
